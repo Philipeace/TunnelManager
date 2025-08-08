@@ -1,0 +1,50 @@
+{
+  "name": "tunnel-overview",
+  "version": "1.0.0",
+  "description": "A cross-platform system tray application for managing network tunnels",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "keywords": ["tunnel", "network", "system-tray", "cross-platform"],
+  "author": "Tunnel Overview",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "node-notifier": "^10.0.1",
+    "chokidar": "^3.5.3"
+  },
+  "build": {
+    "appId": "com.tunneloveriew.app",
+    "productName": "Tunnel Overview",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}
